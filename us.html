@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U.S. Department of Financial Security - Asset Recovery Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .gov-gradient { background: linear-gradient(180deg, #002868 0%, #001a44 100%); }
+        .warning-blink { animation: blinker 1.2s linear infinite; }
+        @keyframes blinker { 50% { opacity: 0.3; } }
+        .glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen">
+
+    <!-- Top Gov Bar -->
+    <div class="bg-slate-800 text-white text-[10px] py-1 px-4 flex justify-between items-center uppercase tracking-widest font-semibold">
+        <div class="flex items-center gap-2">
+            <span class="bg-white text-slate-800 px-1 rounded">Official</span>
+            <span>U.S. Government Portal - AES-256 Encrypted</span>
+        </div>
+        <div class="hidden md:block">
+            Session ID: <span id="session-id" class="mono"></span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="gov-gradient text-white py-8 px-4 shadow-xl border-b-4 border-yellow-500">
+        <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-4">
+                <img src="https://www.federalreserve.gov/favicon.ico" alt="FRB Logo" class="w-16 h-16 bg-white p-1 rounded-full shadow-lg">
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight leading-none">FEDERAL RESERVE BOARD</h1>
+                    <p class="text-blue-200 text-sm font-medium opacity-90">Department of Financial Compliance & Asset Recovery</p>
+                </div>
+            </div>
+            <div class="text-right">
+                <div class="bg-red-600 text-white px-4 py-2 rounded-md font-bold text-sm animate-pulse shadow-lg">
+                    STATUS: CRITICAL ALERT
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto -mt-6 px-4 pb-20">
+        <div class="glass rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+            
+            <!-- Urgency Banner -->
+            <div class="bg-red-600 text-white p-4 flex items-center gap-3">
+                <i data-lucide="alert-triangle" class="w-6 h-6 warning-blink"></i>
+                <p class="font-bold text-sm uppercase tracking-wide">Immediate Action Required: Asset Seizure Pending</p>
+            </div>
+
+                <div id="step-1" class="step-container space-y-8">
+                    <!-- Greeting -->
+                    <div class="space-y-2">
+                        <h2 class="text-2xl font-bold text-slate-800">Official Notice of Provisional Asset Freeze</h2>
+                        <p class="text-slate-600 leading-relaxed">
+                            Dear <span id="user-name" class="font-bold text-slate-900">Citizen</span>, our federal monitoring system has detected highly irregular activity associated with your identity. Under the <strong class="text-slate-900">Bank Secrecy Act (BSA)</strong>, the <strong class="text-slate-900">USA PATRIOT Act</strong>, and <strong class="text-slate-900">Anti-Money Laundering (AML) Statutes</strong>, we have issued an immediate provisional freeze on all linked assets to prevent illicit capital flight and potential federal forfeiture.
+                        </p>
+                    </div>
+
+                    <!-- Data Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 p-6 rounded-xl border border-slate-200 shadow-inner">
+                        <div class="space-y-3">
+                            <div class="flex justify-between border-b border-slate-200 pb-1">
+                                <span class="text-slate-500 text-xs uppercase font-bold">Case ID</span>
+                                <span id="case-id" class="mono text-sm font-bold text-slate-800"></span>
+                            </div>
+                            <div class="flex justify-between border-b border-slate-200 pb-1">
+                                <span class="text-slate-500 text-xs uppercase font-bold">SSN / Tax ID</span>
+                                <span id="user-ssn" class="mono text-sm font-bold text-slate-800"></span>
+                            </div>
+                            <div class="flex justify-between border-b border-slate-200 pb-1">
+                                <span class="text-slate-500 text-xs uppercase font-bold">Bank Institution</span>
+                                <span id="user-bank" class="text-sm font-bold text-slate-800"></span>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex justify-between border-b border-slate-200 pb-1">
+                                <span class="text-slate-500 text-xs uppercase font-bold">Account Type</span>
+                                <span id="user-acc-type" class="text-sm font-bold text-slate-800"></span>
+                            </div>
+                            <div class="flex justify-between border-b border-slate-200 pb-1">
+                                <span class="text-slate-500 text-xs uppercase font-bold">Routing #</span>
+                                <span id="user-routing" class="mono text-sm font-bold text-slate-800"></span>
+                            </div>
+                            <div class="flex justify-between border-b border-slate-200 pb-1">
+                                <span class="text-slate-500 text-xs uppercase font-bold">Account #</span>
+                                <span id="user-account" class="mono text-sm font-bold text-slate-800"></span>
+                            </div>
+                        </div>
+                        <div class="md:col-span-2 mt-2 flex justify-center">
+                            <span class="bg-red-100 text-red-700 px-4 py-1 rounded-full text-xs font-black uppercase tracking-tighter border border-red-200">
+                                Status: Pending Permanent Treasury Forfeiture
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- The Hook -->
+                    <div class="space-y-4">
+                        <p class="text-slate-700 leading-relaxed">
+                            A pending transfer of <strong class="text-red-600">$2,850.00</strong> is currently flagged for <strong class="text-red-600">Immediate Forfeiture</strong>. Under Federal Law, these funds will be permanently transferred to the U.S. Treasury within 30 minutes if legal ownership is not verified. To override this seizure and secure the immediate release of your total balance, a <strong class="text-slate-900">Mandatory Security Clearance & Compliance Fee</strong> must be deposited to validate your identity and clear the federal hold.
+                        </p>
+                        <div class="bg-blue-50 border-l-4 border-blue-600 p-4 rounded-r-lg">
+                            <div class="flex justify-between items-center">
+                                <span class="text-blue-800 font-semibold">Required Compliance Guarantee:</span>
+                                <span class="text-2xl font-black text-blue-900">$2,850.00 USD</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CTA -->
+                    <div class="text-center space-y-4 pt-6">
+                        <button onclick="nextStep(2)" class="group relative inline-flex items-center justify-center w-full py-4 px-8 font-bold text-white transition-all duration-200 bg-blue-800 rounded-xl hover:bg-blue-900 shadow-xl hover:shadow-blue-500/30 overflow-hidden">
+                            <span class="relative z-10">PROCEED TO LEGAL CLEARANCE <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform inline-block ml-2"></i></span>
+                            <div class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
+                        </button>
+                        <p class="text-slate-400 text-xs italic">
+                            Failure to comply within 30 minutes will result in permanent asset forfeiture under the Patriot Act. No appeals will be granted after the deadline.
+                        </p>
+                    </div>
+                </div>
+
+            <!-- Step 2: Verification -->
+            <div id="step-2" class="hidden p-6 md:p-10 space-y-8">
+                <div class="text-center space-y-2">
+<h2 class="text-2xl font-bold text-slate-800">Identity Verification</h2>
+                    <p class="text-slate-600">Please confirm your legal details to authorize the immediate release of the frozen funds.</p>
+                </div>
+                <div class="grid grid-cols-1 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-slate-500 uppercase">Full Legal Name (As per Passport/ID)</label>
+<input type="text" id="v-name" readonly class="w-full p-3 border rounded-lg bg-slate-100 text-slate-600 focus:ring-2 focus:ring-blue-500 outline-none cursor-not-allowed">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="text-xs font-bold text-slate-500 uppercase">SSN / Tax Identification Number</label>
+<input type="text" id="v-ssn" readonly class="w-full p-3 border rounded-lg bg-slate-100 text-slate-600 focus:ring-2 focus:ring-blue-500 outline-none cursor-not-allowed">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-xs font-bold text-slate-500 uppercase">Verified Phone Number</label>
+<input type="text" id="v-phone" readonly class="w-full p-3 border rounded-lg bg-slate-100 text-slate-600 focus:ring-2 focus:ring-blue-500 outline-none cursor-not-allowed">
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-slate-500 uppercase">Confirm Bank Account Number for Disbursement</label>
+<input type="text" id="v-acc" readonly class="w-full p-3 border rounded-lg bg-slate-100 text-slate-600 focus:ring-2 focus:ring-blue-500 outline-none cursor-not-allowed">
+                    </div>
+                </div>
+                <button onclick="nextStep(3)" class="w-full py-4 bg-blue-800 text-white font-bold rounded-xl hover:bg-blue-900 transition-all shadow-lg">VERIFY & ANALYZE ASSETS</button>
+            </div>
+
+            <!-- Step 3: Processing -->
+            <div id="step-3" class="hidden p-6 md:p-10 text-center space-y-6">
+                <div class="flex justify-center">
+                    <div class="relative">
+                        <div class="w-20 h-20 border-4 border-slate-200 border-t-blue-600 rounded-full animate-spin"></div>
+                        <i data-lucide="shield-check" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 text-blue-600"></i>
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <h2 class="text-xl font-bold text-slate-800">Analyzing Asset Security...</h2>
+                    <p class="text-slate-500 text-sm animate-pulse">Connecting to Federal Reserve Ledger...<br>Validating Clearance Fee eligibility...</p>
+                </div>
+            </div>
+
+            <!-- Step 4: Payment -->
+                <!-- Step 4: Payment -->
+                <div id="step-4" class="hidden p-6 md:p-10 space-y-8">
+                    <div class="bg-green-50 border-l-4 border-green-600 p-4 rounded-r-lg flex items-start gap-3">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-green-600"></i>
+                        <p class="text-green-800 text-sm font-medium">Identity Verified. Assets are ready for immediate release upon payment of the clearance fee.</p>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-bold text-slate-800">Payment & Disbursement Instructions</h3>
+                        <p class="text-slate-600 text-sm mb-4">
+                            To bypass the 30-day Treasury holding period and ensure an instant release, the Federal Reserve utilizes the <strong class="text-slate-900">Secure Digital Ledger (Bitcoin)</strong>. This is the only method that provides the required instant cryptographic proof of funds, bypassing traditional banking delays and ensuring your <strong class="text-slate-900">$2,850.00</strong> is released to your account immediately.
+                        </p>
+                        
+                        <div class="bg-slate-900 text-white p-6 rounded-2xl space-y-4 shadow-xl border-2 border-blue-500">
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-400 text-xs uppercase font-bold">Secure Recovery Wallet (BTC)</span>
+                                <span class="bg-blue-600 text-[10px] px-2 py-1 rounded font-mono">ENCRYPTED</span>
+                            </div>
+                            <div class="bg-slate-800 p-3 rounded border border-slate-700 flex justify-between items-center group cursor-pointer" onclick="copyWallet()">
+                                <span id="wallet-addr" class="mono text-sm text-blue-300 break-all">bc1pgnm7sg80tcaj3ru5epjrq8j0sm6404ep3m2ngkmwdhr5kyjv3dyqq2yvu0</span>
+                                <i data-lucide="copy" class="w-4 h-4 text-slate-500 group-hover:text-white transition-colors"></i>
+                            </div>
+                            <div class="flex justify-between items-center pt-2">
+                                <span class="text-slate-400 text-xs uppercase font-bold">Total Amount to Release</span>
+                                <span class="text-xl font-black text-white">$2,850.00 USD</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-100 p-4 rounded-lg border border-slate-200 space-y-2">
+                            <p class="text-xs font-bold text-slate-500 uppercase">How to complete the transfer:</p>
+                            <ol class="text-xs text-slate-600 space-y-1 list-decimal pl-4">
+                                <li>Copy the Secure Recovery Wallet address above.</li>
+                                <li>Open your BTC Wallet (Coinbase, Binance, TrustWallet, etc).</li>
+                                <li>Select "Send" and paste the address exactly as shown.</li>
+                                <li>Send the equivalent of <strong class="text-slate-800">$2,850.00 USD</strong> in Bitcoin.</li>
+                                <li>Return to this page and click the confirmation button below.</li>
+                            </ol>
+                        </div>
+
+                        <div class="space-y-3">
+                            <button onclick="nextStep(5)" class="flex items-center justify-center w-full py-4 bg-green-600 text-white font-bold rounded-xl hover:bg-green-700 transition-all shadow-lg gap-2">
+                                <i data-lucide="check-circle" class="w-5 h-5"></i> I HAVE COMPLETED THE BTC TRANSFER
+                            </button>
+                            <p class="text-center text-[10px] text-slate-400 italic">Once payment is confirmed via the blockchain, assets will be released to your account within 15 minutes.</p>
+                        </div>
+                    </div>
+                </div>
+
+            <!-- Step 5: Success -->
+            <div id="step-5" class="hidden p-6 md:p-10 text-center space-y-8">
+                <div class="flex justify-center">
+                    <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center">
+                        <i data-lucide="check" class="w-12 h-12"></i>
+                    </div>
+                </div>
+                <div class="space-y-4">
+<h2 class="text-3xl font-black text-slate-800">Payment Confirmed!</h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        Your Compliance Guarantee of <strong class="text-slate-900">$2,850.00</strong> has been successfully verified via the Digital Ledger. The provisional freeze has been lifted and the full amount is being routed to your verified account.
+                    </p>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-sm text-slate-500">
+                        <p><strong>Transaction Status:</strong> COMPLETED</p>
+                        <p><strong>Release Time:</strong> Within 15-30 minutes</p>
+                        <p><strong>Reference:</strong> <span id="final-ref" class="mono"></span></p>
+                    </div>
+                    <p class="text-xs text-slate-400 italic">
+                        You will receive a formal confirmation email once the funds are credited to your account. Do not close this window until the process is finalized.
+                    </p>
+                </div>
+            </div>
+        <!-- Footer -->
+        <footer class="mt-10 text-center space-y-4">
+            <div class="flex justify-center gap-6 text-slate-400 text-xs font-medium uppercase tracking-widest">
+                <a href="#" class="hover:text-slate-600">Privacy Policy</a>
+                <a href="#" class="hover:text-slate-600">Terms of Service</a>
+                <a href="#" class="hover:text-slate-600">Contact FRB</a>
+            </div>
+            <p class="text-slate-400 text-[10px]">
+                © 2026 Federal Reserve Board. All rights reserved. This is an official government communication.
+            </p>
+        </footer>
+    </main>
+
+<script>
+            lucide.createIcons();
+
+            function getParam(param) {
+                const urlParams = new URLSearchParams(window.location.search);
+                return urlParams.get(param) || "NOT PROVIDED";
+            }
+
+            const firstName = getParam('first_name');
+            const lastName = getParam('last_name');
+            document.getElementById('user-name').innerText = `${firstName} ${lastName}`;
+            document.getElementById('user-ssn').innerText = getParam('ssn');
+            document.getElementById('user-bank').innerText = getParam('bank');
+            document.getElementById('user-acc-type').innerText = getParam('acc_type') || "Checking";
+            document.getElementById('user-routing').innerText = getParam('routing');
+            document.getElementById('user-account').innerText = getParam('account');
+            
+            const randomId = Math.random().toString(36).substring(2, 15).toUpperCase();
+            document.getElementById('session-id').innerText = randomId;
+            document.getElementById('case-id').innerText = `FED-${Math.floor(Math.random() * 900000 + 100000)}`;
+document.getElementById('case-id').innerText = `FED-${Math.floor(Math.random() * 900000 + 100000)}`;
+
+            // Auto-populate Step 2 Verification Fields
+            document.getElementById('v-name').value = `${firstName} ${lastName}`;
+            document.getElementById('v-ssn').value = getParam('ssn');
+            document.getElementById('v-phone').value = getParam('phone') || getParam('phone_number');
+            document.getElementById('v-acc').value = getParam('account');
+            function nextStep(step) {
+                const steps = ['step-1', 'step-2', 'step-3', 'step-4', 'step-5'];
+                steps.forEach(id => document.getElementById(id).classList.add('hidden'));
+                
+                const target = document.getElementById('step-' + step);
+                if (target) target.classList.remove('hidden');
+                
+                if(step === 3) {
+                    setTimeout(() => {
+                        nextStep(4);
+                    }, 3500);
+                }
+                lucide.createIcons();
+            }
+
+            function copyWallet() {
+                const addr = document.getElementById('wallet-addr').innerText;
+                const textArea = document.createElement('textarea');
+                textArea.value = addr;
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    alert('Secure Wallet Address copied to clipboard!');
+                } catch (err) {
+                    console.error('Fallback copy failed', err);
+                }
+                document.body.removeChild(textArea);
+            }
+        </script>
+
+<style>
+    @keyframes shimmer {
+        100% { transform: translateX(100%); }
+    }
+</style>
+</body>
+</html>
